@@ -29,24 +29,27 @@ export function describeWhen(when, now) {
   return `el ${date} ${hour}`;
 }
 
+const placeOf = (walk) => walk.place.trim().replace(/\.+$/, '');
+
 export function inviteText(walk, now) {
-  const place = walk.place.trim() ? `\n\n📍 Lugar de recogida: ${walk.place.trim().replace(/\.+$/, '')}. Alfombra roja opcional.` : '';
-  return '🚨 ¡Atención, atención! 🚨\n\nLa joven Miss Daisy necesita a alguien que la pasee. 👩‍🦽👒\n\n' +
+  const place = placeOf(walk) ? `\n\n📍 Lugar de recogida: ${placeOf(walk)}. Si traes cabra, que venga peinada. 🐐` : '';
+  return '🏔️ ¡Atención, atención! 🏔️\n\nClara necesita una Heidi que la pasee. 👩‍🦽🌼\n\n' +
     `🕰️ ¿Cómo llevarías pasearla ${describeWhen(walk.when, now)}?${place}\n\n` +
-    '🦽 Se ofrece: silla con ruedas de serie, conversación de primera y cero gasolina. ⛽🚫\n' +
-    '🎩 Se pide: dos brazos y buen humor. La gorra de chófer es opcional.\n\n' +
+    '🦽 Se ofrece: silla con ruedas de serie, aire puro y cero gasolina. ⛽🚫\n' +
+    '💪 Se pide: dos brazos y buen humor. Las trenzas son opcionales; la barba, también.\n' +
+    '🤫 A la señorita Rottenmeier, ni una palabra.\n\n' +
     '✅ Si te viene bien, contesta a este WhatsApp.\n' +
-    '😌 Y si no, no hace falta que contestes: no te preocupes ni te sientas mal, que va a haber días para todos. 🌼😂';
+    '😌 Y si no, no hace falta que contestes: no te preocupes ni te sientas mal, que va a haber días (y cabras) para todos. 🐐😂';
 }
 
 export const coveredText = (walk, now) =>
-  `📣 ¡Última hora! La joven Miss Daisy ya tiene chófer para el paseo (${describeWhen(walk.when, now)}). 👩‍🦽\n\n` +
-  'Puedes colgar la gorra por hoy. 🎩 ¡Mil gracias igualmente, que va a haber días para todos! 🌼😘';
+  `📣 ¡Última hora desde los Alpes! Clara ya tiene Heidi para el paseo (${describeWhen(walk.when, now)}). 👩‍🦽🏔️\n\n` +
+  'Puedes devolver la cabra al monte. 🐐 ¡Mil gracias igualmente, que va a haber días para todos! 🌼😘';
 
 export const confirmText = (walk, now) =>
-  `🎉 ¡Enhorabuena, el puesto de chófer es tuyo! 🎩👩‍🦽\n\n🕰️ Miss Daisy te espera: ${describeWhen(walk.when, now)}.` +
-  (walk.place.trim() ? `\n📍 Lugar de recogida: ${walk.place.trim().replace(/\.+$/, '')}.` : '') +
-  '\n\nSueldo: cero euros y muchas risas. 😂 ¡Gracias! 🌼';
+  `🎉 ¡Enhorabuena, el papel de Heidi es tuyo! 👩‍🦽🏔️\n\n🕰️ Clara te espera: ${describeWhen(walk.when, now)}.` +
+  (placeOf(walk) ? `\n📍 Lugar de recogida: ${placeOf(walk)}.` : '') +
+  '\n\nSueldo: cero euros, aire puro y muchas risas. 😂 La cabra corre de tu cuenta. 🐐 ¡Gracias! 🌼';
 
 // Devuelve solo cifras con prefijo internacional, o null si no es válido.
 export function normalizePhone(raw) {

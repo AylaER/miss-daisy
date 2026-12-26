@@ -1,5 +1,5 @@
-:root{--bg:#f7eedb;--card:#fffaf0;--ink:#3a2023;--soft:#6b5148;--line:#cdb78f;--go:#6e1f2b;--on-go:#fff8e8;--sun:#6e1f2b;--on-sun:#fff8e8;--trim:#d9b36a;--bad:#9c2a16;--serif:Baskerville,"Hoefler Text",Georgia,serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#241a1b;--card:#35272a;--ink:#f8ecd6;--soft:#d0b9a0;--line:#6d5548;--go:#e3bd74;--on-go:#2c1a14;--sun:#8a2c3a;--on-sun:#fff8e8;--bad:#ffa893}}
+:root{--bg:#e4f1f7;--card:#fff;--ink:#1d2f3a;--soft:#48606e;--line:#a9c5d3;--go:#b5292f;--on-go:#fff;--sun:#b5292f;--on-sun:#fff;--trim:#fff6e0;--wood:#7d5231;--bad:#a3281c;--serif:Rockwell,"Roboto Slab",Georgia,serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#13222c;--card:#1f333f;--ink:#eef6fa;--soft:#afc6d2;--line:#476374;--go:#f29a93;--on-go:#2d0c0d;--bad:#ffaa9e}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.1875rem/1.45 "Avenir Next",-apple-system,system-ui,sans-serif}
@@ -32,13 +32,12 @@ textarea{min-height:150px}
 #toast:empty{display:none}
 #toast button{background:transparent;color:inherit;border-color:currentColor;margin:10px 0 0;text-align:center;min-height:60px}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
-.title{font-size:1.45rem;font-weight:600;text-align:center;margin:0 0 14px}
-.title span{display:block;font:700 3.1rem/1.15 "Snell Roundhand","Apple Chancery",cursive;color:var(--go)}
+.title{width:fit-content;margin:0 auto 14px;padding:14px 30px 2px;text-align:center;font-size:1.2rem;font-weight:600;color:var(--trim);background:var(--wood);border:3px solid #5c3b26;border-radius:12px;box-shadow:inset 0 0 0 2px #9a6a41;transform:rotate(-1.5deg)}
+.title span{display:block;font-size:2.9rem;line-height:1;font-weight:700}
 .scene{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--trim)}
 .ask{margin:20px 0 12px;text-align:center}
-.sun,.go{box-shadow:inset 0 0 0 4px var(--sun),inset 0 0 0 6px var(--trim)}
-.go{box-shadow:inset 0 0 0 4px var(--go),inset 0 0 0 6px var(--trim)}
-@media (prefers-color-scheme:dark){.go{box-shadow:inset 0 0 0 4px var(--go),inset 0 0 0 6px #6e1f2b}}
+.sun,.go{position:relative}
+.sun::after,.go::after{content:"";position:absolute;inset:5px;border:2px dashed currentColor;border-radius:9px;opacity:.6;pointer-events:none}
 .place{font:600 1.45rem/1.3 var(--serif);text-align:center;margin:20px 0 0}
 .place input{font:500 1.1875rem/1.4 "Avenir Next",-apple-system,system-ui,sans-serif;margin-top:10px}
 .hint{color:var(--bad);font-weight:600;margin:10px 0 0}.hint:empty{display:none}

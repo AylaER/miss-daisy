@@ -43,7 +43,7 @@ function home() {
     place.focus(); place.scrollIntoView({ block: 'center' });
   };
   return [
-    h('h1', { class: 'title' }, 'Paseando a la joven ', h('span', {}, 'Miss Daisy')),
+    h('h1', { class: 'title' }, 'Heidi pasea a ', h('span', {}, 'Clara')),
     h('img', { class: 'scene', src: 'escena.svg', width: 680, height: 260, alt: '' }),
     h('label', { class: 'place' }, '¿Dónde me recoges?', place), hint,
     h('h2', { class: 'ask' }, '¿Cuándo te apetece pasearme?'),
@@ -140,9 +140,9 @@ function addPeople(list) {
 function people() {
   if (editing) return personForm();
   return [
-    h('h1', {}, 'Tu gente'),
-    h('p', { class: 'soft' }, state.people.length ? 'Los marcados reciben el aviso uno a uno.' : 'Añade a quien te gustaría avisar. Se guarda solo en este móvil.'),
-    btn('Añadir una persona', () => { editing = {}; render(true); }, 'go'),
+    h('h1', {}, 'Mis Heidis'),
+    h('p', { class: 'soft' }, state.people.length ? 'Quienes pueden pasearte. Con ✓ reciben el próximo aviso; toca un nombre para ponerlo o quitarlo.' : 'Añade a las personas que pueden pasearte. Se guardan solo en este móvil.'),
+    btn('Añadir una Heidi', () => { editing = {}; render(true); }, 'go'),
     state.people.map((p) => h('div', {},
       btn([h('span', { class: 'mark', 'aria-hidden': 'true' }, p.on ? '✓' : ''), h('span', {}, p.name, h('small', {}, L.showPhone(p.phone)))],
         () => { p.on = !p.on; save(); render(); }, 'person', { role: 'checkbox', 'aria-checked': String(p.on) }),
@@ -164,7 +164,7 @@ function personForm() {
   const p = editing, isNew = !p.id;
   const name = h('input', { value: p.name || '', autocomplete: 'off', autocapitalize: 'words' });
   const phone = h('input', { value: p.phone ? L.showPhone(p.phone) : '', type: 'tel', autocomplete: 'off' });
-  return [h('h1', {}, isNew ? 'Nueva persona' : p.name),
+  return [h('h1', {}, isNew ? 'Nueva Heidi' : p.name),
     h('form', { onsubmit: (e) => {
       e.preventDefault();
       const num = L.normalizePhone(phone.value), nm = name.value.trim();
@@ -190,7 +190,7 @@ function privacy() {
     h('h1', {}, 'Privacidad'),
     h('p', {}, 'Los nombres y teléfonos se guardan solo en este móvil. La app no tiene cuentas ni servidor, y tiene bloqueadas las conexiones para enviar datos por internet.'),
     h('p', {}, 'Cuando envías un aviso, pasa por WhatsApp igual que cualquier mensaje tuyo. Nadie ve el teléfono de los demás.'),
-    h('p', {}, 'Antes de añadir a alguien, pregúntale si le parece bien. Si te pide salir, bórralo en «Gente».'),
+    h('p', {}, 'Antes de añadir a alguien, pregúntale si le parece bien. Si te pide salir, bórralo en «Heidis».'),
     h('h2', {}, 'Lista de difusión'),
     h('p', {}, 'Es la forma con menos toques. Créala una vez en WhatsApp, con «Nueva difusión». Solo reciben el mensaje quienes tienen tu número guardado en sus contactos.'),
     h('h2', {}, 'Copia de seguridad'),
@@ -226,7 +226,7 @@ function render(top) {
   }
   const body = view === 'gente' ? people() : view === 'privacidad' ? privacy() : draft ? draftView() : home();
   $('main').replaceChildren(...body.flat(3).filter(Boolean));
-  $('nav').replaceChildren(...[['paseo', 'Paseo'], ['gente', 'Gente'], ['privacidad', 'Privacidad']].map(([v, l]) =>
+  $('nav').replaceChildren(...[['paseo', 'Paseo'], ['gente', 'Heidis'], ['privacidad', 'Privacidad']].map(([v, l]) =>
     btn(l, () => go(v), '', { 'aria-current': view === v ? 'page' : null })));
   if (top) { $('toast').replaceChildren(); scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
